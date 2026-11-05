@@ -53,7 +53,9 @@ jobs:
           Compress-Archive portable/* "dist-release/CrowDM_${v}_x64-portable.zip"
           Compress-Archive extensions/build/chromium/* "dist-release/CrowDM_${v}_chromium-extension.zip"
           Compress-Archive extensions/build/firefox/* "dist-release/CrowDM_${v}_firefox-extension.zip"
-          Get-ChildItem dist-release | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash, $_.Name } | Out-File dist-release/SHA256SUMS.txt -Encoding ascii
+          $releaseFiles = @(Get-ChildItem -LiteralPath dist-release -File | Where-Object Name -ne 'SHA256SUMS.txt' | Sort-Object Name)
+          $checksums = $releaseFiles | ForEach-Object { "{0}  {1}" -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash, $_.Name }
+          $checksums | Set-Content -LiteralPath dist-release/SHA256SUMS.txt -Encoding ascii
       - uses: softprops/action-gh-release@v2
         with:
           draft: false
