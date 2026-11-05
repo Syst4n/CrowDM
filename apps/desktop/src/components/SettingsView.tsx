@@ -104,7 +104,7 @@ function General({ s, save }: P) {
       <Check checked={s.closeToTray} onChange={(v) => save({ closeToTray: v })} title="Keep running in the notification area when the window is closed" hint="Needed to catch browser downloads while the window is closed." />
       <Check checked={s.startMinimized} onChange={(v) => save({ startMinimized: v })} title="Start without opening the window" />
       <Check checked={s.confirmCaptured} onChange={(v) => save({ confirmCaptured: v })} title="Ask before starting a download from the browser" hint="Turn off to start caught downloads right away with the default folder." />
-      <Check checked={s.notifyOnComplete} onChange={(v) => save({ notifyOnComplete: v })} title="Show a notification when a download finishes" />
+      <Check checked={s.notifyOnComplete} onChange={(v) => save({ notifyOnComplete: v })} title="Show a notification when a download finishes" hint="Click the notification to open the file location." />
       <div><button className="btn" onClick={()=>void api.testNotification().catch(e=>useStore.getState().showToast(errorText(e),"error"))}>Test CrowDM notification</button></div>
       <Check checked={s.resumeOnStartup} onChange={(v) => save({ resumeOnStartup: v })} title="Continue unfinished downloads when CrowDM starts" />
       <Check
@@ -147,9 +147,9 @@ function Appearance({ s, save }: P) {
     <p className="hint">Choose a color palette for your {resolved} appearance. Logos, menus and browser controls follow the same colors.</p>
     <div className="theme-grid" role="group" aria-label="Color palette">
       {(Object.entries(themes) as [Palette, (typeof themes)[Palette]][]).map(([palette, theme]) => <button key={palette} type="button"
-        className={`theme-card ${appearance.palette === palette ? "chosen" : ""}`} style={paletteStyle(palette, resolved)}
+        className={`theme-card ${appearance.palette === palette ? "chosen" : ""}`} style={paletteStyle(palette, palette === "oled" ? "dark" : resolved)}
         aria-label={`${theme.name} palette`} aria-pressed={appearance.palette === palette}
-        onClick={() => save({ appearance: { ...appearance, palette } })}>
+        onClick={() => save({ appearance: { ...appearance, palette, ...(palette === "oled" ? { mode: "dark" as const } : {}) } })}>
         <div className="theme-preview"><Logo size={40} /><div><i /><i /><i /></div><span /></div>
         <strong>{theme.name}</strong><small>{theme.description}</small>
       </button>)}

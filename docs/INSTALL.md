@@ -1,12 +1,12 @@
 # Download and install CrowDM
 
-CrowDM 0.3.1 is an early Windows preview for Windows 10/11, 64-bit.
+CrowDM 0.3.2 is an early Windows preview for Windows 10/11, 64-bit.
 
 ## Get the app
 
 1. Open [CrowDM Releases](https://github.com/Syst4n/CrowDM/releases).
-   For this preview, use the [0.3.1 release](https://github.com/Syst4n/CrowDM/releases/tag/v0.3.1).
-2. Download `CrowDM_0.3.1_x64-setup.exe`. Run it to install for your Windows
+   For this preview, use the [0.3.2 release](https://github.com/Syst4n/CrowDM/releases/tag/v0.3.2).
+2. Download `CrowDM_0.3.2_x64-setup.exe`. Run it to install for your Windows
    user. Administrator rights are not required. WebView2 is installed if needed.
 3. Open CrowDM from the Start menu.
 
@@ -14,7 +14,7 @@ Preview builds are currently unsigned. Download from this repository and
 compare the SHA-256 hash with the release's `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\CrowDM_0.3.1_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\CrowDM_0.3.2_x64-setup.exe -Algorithm SHA256
 ```
 
 The installer includes video tools and the browser extensions. They are

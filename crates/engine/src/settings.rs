@@ -114,6 +114,7 @@ pub enum Palette {
     Amber,
     Slate,
     Cherry,
+    Oled,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]

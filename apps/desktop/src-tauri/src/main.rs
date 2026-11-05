@@ -88,17 +88,17 @@ fn forward_engine_events(state: AppState) {
                     if s.batch.quiet_notifications && job.job.package.is_some() {
                         if s.notify_on_complete {
                             if let Some((title, body)) = batch::package_notification(&state, job) {
-                                notifications::show(&state, title, body);
+                                notifications::show_in_folder(&state, title, body, job.job.dir.clone());
                             }
                         }
                     } else if s.notify_on_complete {
-                        notifications::show(&state, "Download complete", &job.job.file_name);
+                        notifications::show_in_folder(&state, "Download complete", &job.job.file_name, job.job.target_path());
                     }
                 }
                 EngineEvent::JobFailed { job } => {
                     if state.engine.settings().batch.quiet_notifications && job.job.package.is_some() {
                         if let Some((title, body)) = batch::package_notification(&state, job) {
-                            notifications::show(&state, title, body);
+                            notifications::show_in_folder(&state, title, body, job.job.dir.clone());
                         }
                         if app.get_webview_window(windows::MAIN).is_some() {
                             let _ = app.emit_to(windows::MAIN, "engine", &ev);

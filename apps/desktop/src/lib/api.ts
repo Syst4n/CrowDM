@@ -87,7 +87,7 @@ export interface Category {
 export type AfterQueue = "nothing" | "notify" | "exitApp" | "sleep" | "shutdown";
 export type Theme = "system" | "light" | "dark" | "nightwing" | "ocean" | "forest" | "sand";
 export type ColorMode = "system" | "light" | "dark";
-export type Palette = "classic" | "nightwing" | "ocean" | "forest" | "sand" | "rose" | "violet" | "amber" | "slate" | "cherry";
+export type Palette = "classic" | "nightwing" | "ocean" | "forest" | "sand" | "rose" | "violet" | "amber" | "slate" | "cherry" | "oled";
 export interface Appearance { mode: ColorMode; palette: Palette }
 
 export interface Settings {

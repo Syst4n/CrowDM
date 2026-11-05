@@ -1,8 +1,10 @@
 # Status and roadmap
 
-Last updated: 2026-10-19 — 0.3.1 link checking and update access preview.
+Last updated: 2026-11-05 — 0.3.2 OLED Black and notification folder actions preview.
 
 ## Working and tested
+
+- OLED Black palette, dark-mode selection, saved appearance and contrast verified in the native app. Completed-download notifications now include a file-location click action; package notifications target the package directory.
 
 - Direct sidebar access to App updates, retrying saved unavailable links, browser-opening controls, and clear HTTP 403/404 host diagnostics. Range-rejecting HTML landing pages fall back to a normal bounded page check.
 
