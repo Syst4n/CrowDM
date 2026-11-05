@@ -1,13 +1,15 @@
 // Focused native WebView regression. Uses an isolated data directory and pipe.
 // Run after the frontend and cargo release builds; requires tools dependencies.
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 const { chromium } = await import(process.env.CROWDM_PLAYWRIGHT || 'playwright-core');
 const root = resolve(import.meta.dirname, '../..');
 const out = join(root, 'target', `oled-${Date.now()}`);
 mkdirSync(out, { recursive: true });
-const app = spawn(join(root, 'target/release/crowdm-desktop.exe'), [], {
+const bundled = join(root, 'target/release/CrowDM.exe');
+const executable = existsSync(bundled) ? bundled : join(root, 'target/release/crowdm-desktop.exe');
+const app = spawn(executable, [], {
   env: { ...process.env, CROWDM_DATA_DIR: out, CROWDM_TEST_INSTANCE: `oled-${process.pid}`, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=19339' },
   stdio: 'ignore', windowsHide: true,
 });
