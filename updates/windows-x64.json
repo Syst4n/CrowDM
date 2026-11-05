@@ -1,4 +1,14 @@
 {
   "schema": 1,
-  "release": null
+  "release": {
+    "version": "0.3.2",
+    "whatsNew": [
+      "Click a completed-download notification to open its file location. Package notifications open the package folder.",
+      "Choose OLED Black in Settings → Appearance for pure black backgrounds and neutral charcoal controls.",
+      "Matching browser extensions include the OLED palette. Reload unpacked extensions after updating."
+    ],
+    "installerUrl": "https://github.com/Syst4n/CrowDM/releases/download/v0.3.2/CrowDM_0.3.2_x64-setup.exe",
+    "sha256": "6f36060a536807bdb2e4bacc43c2829159582654252484a73ed1cb34f6caaf6d",
+    "extensionVersion": "0.3.2"
+  }
 }
