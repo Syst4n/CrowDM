@@ -1,16 +1,14 @@
 {
   "schema": 1,
   "release": {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "whatsNew": [
-      "AI agents can now control CrowDM through its built-in MCP server: queue file and video downloads, check progress and get the finished file path. See Settings → Agents (MCP).",
-      "App updates has its own page beside Settings, with a New badge when an update is waiting. Installer progress stays visible when you leave the page.",
-      "Link Grabber: Clear all empties the collected links, and packages can be cancelled with or without deleting their files.",
-      "Video downloads stay working as sites change: CrowDM now keeps its video extractor up to date automatically.",
-      "Reload the browser extension after updating; the matching extension version is 0.4.0."
+      "Every download now shows its progress as a percentage plus how much is downloaded out of the total, for example 42% · 3.1 GB / 7.4 GB.",
+      "Link Grabber packages show the combined progress of all their files, and each file shows its own.",
+      "Reload the browser extension after updating; the matching extension version is 0.4.1."
     ],
-    "installerUrl": "https://github.com/Syst4n/CrowDM/releases/download/v0.4.0/CrowDM_0.4.0_x64-setup.exe",
-    "sha256": "221bf9da6fb77b177da87356ccdbda01efc6af0dbfe7f808e8ba6bd86961df1f",
-    "extensionVersion": "0.4.0"
+    "installerUrl": "https://github.com/Syst4n/CrowDM/releases/download/v0.4.1/CrowDM_0.4.1_x64-setup.exe",
+    "sha256": "3a72574c41662463ab804894d181ce5659b4b8239200d09640cd520340b0405d",
+    "extensionVersion": "0.4.1"
   }
 }
