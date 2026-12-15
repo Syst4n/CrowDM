@@ -2,6 +2,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod agent;
 mod batch;
 mod captures;
 mod commands;
@@ -19,6 +20,29 @@ use crowdm_engine::{Engine, EngineEvent, JobState};
 use tauri::{AppHandle, Emitter, Manager, RunEvent, WindowEvent};
 
 use crate::state::AppState;
+
+/// Keeps yt-dlp current: at most every two days, in the background.
+fn update_video_tools(data_dir: &std::path::Path) {
+    let stamp = data_dir.join("video-tools-checked");
+    let fresh = std::fs::metadata(&stamp)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.elapsed().ok())
+        .is_some_and(|age| age < std::time::Duration::from_secs(2 * 24 * 3600));
+    if fresh {
+        return;
+    }
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_secs(20)).await;
+        match crowdm_engine::media::update_extractor().await {
+            Ok(out) => {
+                tracing::info!("video tools: {}", out.lines().last().unwrap_or_default());
+                let _ = std::fs::write(&stamp, out);
+            }
+            Err(e) => tracing::warn!("video tools update failed: {e}"),
+        }
+    });
+}
 
 fn init_logging(data_dir: &std::path::Path) {
     let dir = data_dir.join("logs");
@@ -192,6 +216,7 @@ fn main() {
             batch::batch_collect_page,
             batch::batch_stop,
             batch::batch_remove,
+            batch::batch_clear,
             batch::batch_accept,
             updates::check_update,
             updates::download_update,
@@ -255,6 +280,9 @@ fn main() {
             tray::create(app)?;
             forward_engine_events(state.clone());
             batch::start_clipboard_monitor(state.clone());
+            if std::env::var_os("CROWDM_TEST_INSTANCE").is_none() {
+                update_video_tools(&data_dir);
+            }
             #[cfg(windows)]
             platform::start_power_management(state.clone());
             let settings = state.engine.settings();

@@ -14,7 +14,7 @@ export type ErrorKind =
   | "io"
   | "checksumMismatch"
   | "invalidUrl";
-export type SourceKind = "browserCapture" | "browserMenu" | "video" | "manual";
+export type SourceKind = "browserCapture" | "browserMenu" | "video" | "manual" | "agent";
 
 export interface Job {
   package?: string | null;
@@ -93,6 +93,7 @@ export interface Appearance { mode: ColorMode; palette: Palette }
 export interface Settings {
   batch: { monitorClipboard: boolean; groupParts: boolean; skipDuplicates: boolean; quietNotifications: boolean; checkConcurrency: number; maxLinks: number };
   updates: { checkAutomatically: boolean; dismissedVersion: string | null };
+  agents: { enabled: boolean };
   torrents: { peerLimit: number; listenPort: number; enableUpnp: boolean; enableUtp: boolean; uploadLimit: number };
   downloadRoot: string;
   organizeByCategory: boolean;
@@ -212,6 +213,7 @@ export interface AppInfo {
   version: string;
   dataDir: string;
   portable: boolean;
+  hostPath: string;
   queueRunning: boolean;
 }
 
@@ -222,6 +224,7 @@ export const api = {
   batchCollectPage: (url: string) => invoke<void>("batch_collect_page", { url }),
   batchStop: () => invoke<void>("batch_stop"),
   batchRemove: (ids: string[]) => invoke<void>("batch_remove", { ids }),
+  batchClear: (all: boolean) => invoke<void>("batch_clear", { all }),
   batchAccept: (selected: {id: string; package: string}[], root: string, group: boolean) => invoke<{ids: string[]; errors: string[]}>("batch_accept", {selected, root, group}),
   checkUpdate: () => invoke<AnnouncedUpdate | null>("check_update"),
   downloadUpdate: () => invoke<string>("download_update"),

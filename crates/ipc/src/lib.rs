@@ -126,6 +126,11 @@ pub enum FromBrowser {
     Ping {
         id: String,
     },
+    /// A request from an AI agent, relayed by `crowdm-host --mcp`.
+    Agent {
+        id: String,
+        request: serde_json::Value,
+    },
     /// Sent by a second copy of the app to the running one (single instance).
     Activate {
         args: Vec<String>,
@@ -172,6 +177,15 @@ pub enum ToBrowser {
     },
     Pong {
         reply_to: String,
+    },
+    /// Answer to [`FromBrowser::Agent`].
+    Agent {
+        reply_to: String,
+        ok: bool,
+        #[serde(default)]
+        result: serde_json::Value,
+        #[serde(default)]
+        error: Option<String>,
     },
     Error {
         reply_to: Option<String>,

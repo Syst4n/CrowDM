@@ -1,8 +1,11 @@
 # Status and roadmap
 
-Last updated: 2026-11-05 — 0.3.2 OLED Black and notification folder actions preview.
+Last updated: 2026-12-16 — 0.4.0 agents (MCP), App updates page, Link Grabber cancel/clear and video tool updates.
 
 ## Working and tested
+
+- MCP server for local AI agents (`crowdm-host --mcp`): queue files and videos, status, wait for completion, finished path, pause/resume/cancel. Agent access can be turned off in Settings → Agents (MCP).
+- App updates is its own sidebar page; Link Grabber can clear the inbox and cancel packages with or without deleting files; yt-dlp updates itself every two days.
 
 - OLED Black palette, dark-mode selection, saved appearance and contrast verified in the native app. Completed-download notifications now include a file-location click action; package notifications target the package directory.
 

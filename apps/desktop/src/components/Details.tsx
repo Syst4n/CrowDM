@@ -8,6 +8,7 @@ const SOURCE: Record<string, string> = {
   browserMenu: "Browser menu",
   video: "Video button",
   manual: "Added in CrowDM",
+  agent: "Added by an AI agent",
 };
 
 export function Details({ job: j, onRemove }: { job: JobSnapshot; onRemove: (ids: string[]) => void }) {

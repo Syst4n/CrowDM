@@ -25,6 +25,7 @@ export function Sidebar() {
   const setFilter = useStore((s) => s.setFilter);
   const setView = useStore((s) => s.setView);
   const grabbedCount = useStore((s) => s.grabbedCount);
+  const update = useStore((s) => s.availableUpdate);
   const categories = useStore((s) => s.settings?.categories) ?? NO_CATEGORIES;
 
   const counts = useMemo(() => {
@@ -66,7 +67,7 @@ export function Sidebar() {
       <div className="nav-group">Categories</div>
       {categories.map((c) => item({ kind: "category", id: c.id }, c.name, <FileIcon category={c.id} />, counts.cat[c.id] ?? 0))}
       <div className="sidebar-foot">
-        <button className="nav-item" onClick={() => useStore.getState().openUpdates()}><ArrowsClockwise size={18}/><span>App updates</span></button>
+        <button className={`nav-item ${view === "updates" ? "active" : ""}`} onClick={() => useStore.getState().openUpdates()} title={update ? `CrowDM ${update.version} is available` : "Check for CrowDM updates"}><ArrowsClockwise size={18}/><span>App updates</span>{update && <span className="count update-dot">New</span>}</button>
         <button className={`nav-item ${view === "settings" ? "active" : ""}`} onClick={() => setView("settings")}>
           <GearSix size={18} />
           <span>Settings</span>

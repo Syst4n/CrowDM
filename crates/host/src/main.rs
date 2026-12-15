@@ -4,6 +4,8 @@
 //! messages between the extension (stdin/stdout, 32-bit length-prefixed JSON)
 //! and the running CrowDM app (a per-user named pipe carrying JSON lines),
 //! starting the app in the background first if necessary.
+//!
+//! `crowdm-host --mcp` instead runs an MCP server for AI agents (see mcp.rs).
 
 use std::io::Write;
 use std::path::PathBuf;
@@ -66,6 +68,9 @@ async fn write_frame<W: AsyncWriteExt + Unpin>(w: &mut W, v: &Value) -> std::io:
 fn error_message(code: &str, message: &str) -> Value {
     serde_json::json!({ "type": "error", "replyTo": null, "code": code, "message": message })
 }
+
+#[cfg(windows)]
+mod mcp;
 
 #[cfg(windows)]
 mod win {
@@ -163,6 +168,10 @@ mod win {
 #[tokio::main(flavor = "current_thread")]
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("--mcp") {
+        mcp::run().await;
+        return;
+    }
     log(&format!("started for {:?}", args.get(1)));
     let mut stdin = tokio::io::stdin();
     let mut stdout = tokio::io::stdout();

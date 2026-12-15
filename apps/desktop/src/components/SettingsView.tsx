@@ -6,7 +6,7 @@ import { useStore, type SettingsSection } from "../lib/store";
 import * as fmt from "../lib/format";
 import { Logo } from "./Logo";
 import { Select } from "./Select";
-import { UpdatesView } from "./UpdatesView";
+import { AgentSettings } from "./AgentSettings";
 import { effectiveAppearance, paletteStyle, themes } from "../lib/appearance";
 import type { ColorMode, Palette } from "../lib/api";
 
@@ -24,7 +24,7 @@ const SECTIONS: [Section, string][] = [
   ["browsers", "Browsers"],
   ["torrents", "Torrents"],
   ["batch", "Batch downloads"],
-  ["updates", "Updates and downloads"],
+  ["agents", "Agents (MCP)"],
   ["queue", "Queue and schedule"],
   ["about", "About"],
 ];
@@ -68,7 +68,7 @@ export function SettingsView() {
         {section === "browsers" && <Browsers s={settings} save={save} />}
         {section === "torrents" && <Torrents s={settings} save={save} />}
         {section === "batch" && <BatchSettings s={settings} save={save} />}
-        {section === "updates" && <UpdatesView />}
+        {section === "agents" && <AgentSettings s={settings} save={save} />}
         {section === "queue" && <QueueSettings s={settings} save={save} />}
         {section === "about" && <About />}
       </div>

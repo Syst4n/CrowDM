@@ -190,9 +190,22 @@ impl Default for UpdateSettings {
     }
 }
 
+/// Local AI agents (through `crowdm-host --mcp`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AgentSettings {
+    pub enabled: bool,
+}
+impl Default for AgentSettings {
+    fn default() -> Self {
+        Self { enabled: true }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
+    pub agents: AgentSettings,
     pub batch: BatchSettings,
     pub updates: UpdateSettings,
     pub torrents: TorrentSettings,
@@ -242,6 +255,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Settings {
+            agents: AgentSettings::default(),
             batch: BatchSettings::default(),
             updates: UpdateSettings::default(),
             torrents: TorrentSettings::default(),

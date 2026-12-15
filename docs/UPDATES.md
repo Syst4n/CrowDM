@@ -2,7 +2,7 @@
 
 Source commits and preview releases do not announce an update to installed apps.
 The app checks `updates/windows-x64.json` once daily when automatic checks are
-enabled, or on demand in Settings → Updates and downloads. A null `release`
+enabled, or on demand on the App updates page (sidebar, beside Settings). A null `release`
 means no update has been announced. Keep it null during preview development.
 
 Only when the owner explicitly says **send this update to users**:

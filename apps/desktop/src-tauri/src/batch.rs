@@ -83,11 +83,24 @@ pub fn batch_stop(state: State<AppState>) {
 }
 #[tauri::command]
 pub fn batch_remove(state: State<AppState>, ids: Vec<Uuid>) -> Result<(), String> {
+    // Safe while checking: results for removed links are dropped.
     let mut inbox = state.batch.inbox.lock();
-    if inbox.checking {
-        return Err("Stop link checking before removing entries.".into());
-    }
     inbox.links.retain(|l| !ids.contains(&l.id));
+    state.batch.save(&inbox)
+}
+/// Empties the inbox (or only links that are not ready) and stops checking.
+#[tauri::command]
+pub fn batch_clear(state: State<AppState>, all: bool) -> Result<(), String> {
+    clear(state.inner(), all)
+}
+pub fn clear(state: &AppState, all: bool) -> Result<(), String> {
+    let mut inbox = state.batch.inbox.lock();
+    if all {
+        state.batch.cancel.store(true, Ordering::Relaxed);
+        inbox.links.clear();
+    } else {
+        inbox.links.retain(|l| matches!(l.status.as_str(), "ready" | "checking"));
+    }
     state.batch.save(&inbox)
 }
 #[tauri::command]

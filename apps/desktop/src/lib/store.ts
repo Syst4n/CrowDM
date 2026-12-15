@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { api, onEngine, type EngineEvent, type JobSnapshot, type Settings } from "./api";
+import { api, onEngine, type AnnouncedUpdate, type EngineEvent, type JobSnapshot, type Settings } from "./api";
 
 export type Filter =
   | { kind: "all" }
@@ -19,7 +19,7 @@ export const SORT_OPTIONS: [SortKey, string][] = [
   ["progress", "By progress"],
 ];
 
-export type SettingsSection = "general" | "appearance" | "folders" | "connections" | "browsers" | "torrents" | "batch" | "updates" | "queue" | "about";
+export type SettingsSection = "general" | "appearance" | "folders" | "connections" | "browsers" | "torrents" | "batch" | "agents" | "queue" | "about";
 
 interface State {
   jobs: Record<string, JobSnapshot>;
@@ -32,9 +32,12 @@ interface State {
   sort: SortKey;
   selected: string[];
   lastClicked: string | null;
-  view: "downloads" | "settings" | "grabber";
+  view: "downloads" | "settings" | "grabber" | "updates";
   settingsSection: SettingsSection;
   openUpdates(): void;
+  /** Newer announced release, once a check has found one. */
+  availableUpdate: AnnouncedUpdate | null;
+  setAvailableUpdate(u: AnnouncedUpdate | null): void;
   grabbedCount: number;
   setGrabbedCount(n: number): void;
   toast: { text: string; tone: "info" | "error" } | null;
@@ -64,7 +67,9 @@ export const useStore = create<State>((set, get) => ({
   lastClicked: null,
   view: "downloads",
   settingsSection: "general",
-  openUpdates: () => set({view: "settings", settingsSection: "updates"}),
+  openUpdates: () => set({view: "updates"}),
+  availableUpdate: null,
+  setAvailableUpdate: (availableUpdate) => set({availableUpdate}),
   grabbedCount: 0,
   setGrabbedCount: (grabbedCount) => set({grabbedCount}),
   toast: null,

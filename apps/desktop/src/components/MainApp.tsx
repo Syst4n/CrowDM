@@ -11,7 +11,7 @@ import { StatusBar } from "./StatusBar";
 import { SettingsView } from "./SettingsView";
 import { RemoveDialog } from "./RemoveDialog";
 import { LinkGrabber } from "./LinkGrabber";
-import { UpdateNotice } from "./UpdatesView";
+import { UpdateNotice, UpdatesView } from "./UpdatesView";
 
 export function MainApp() {
   const load = useStore((s) => s.load);
@@ -80,10 +80,10 @@ export function MainApp() {
     <div className="app">
       <Sidebar />
       <div className="main">
-        <UpdateNotice />
+        {view !== "updates" && <UpdateNotice />}
         {view === "settings" ? (
           <SettingsView />
-        ) : view === "grabber" ? <LinkGrabber /> : (
+        ) : view === "grabber" ? <LinkGrabber /> : view === "updates" ? <div className="settings-body updates-page"><UpdatesView /></div> : (
           <>
             <Toolbar onRemove={(ids) => setRemoving(ids)} />
             <Downloads onRemove={(ids) => setRemoving(ids)} />

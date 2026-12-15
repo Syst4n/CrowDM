@@ -44,6 +44,8 @@ pub enum SourceKind {
     /// URL typed or pasted into the app.
     #[default]
     Manual,
+    /// Queued by an AI agent through the CrowDM MCP server.
+    Agent,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]

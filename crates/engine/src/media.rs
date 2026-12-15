@@ -151,6 +151,29 @@ pub fn tool(name: &str) -> PathBuf {
     filename.into() // Also support tools installed on PATH.
 }
 
+/// Updates the bundled yt-dlp in place. Sites such as YouTube change often and
+/// an old extractor is the most common reason video downloads stop working.
+/// yt-dlp verifies the official release checksums itself. Returns its output.
+pub async fn update_extractor() -> Result<String, String> {
+    let exe = tool("yt-dlp");
+    if !exe.is_absolute() {
+        return Err("yt-dlp is not bundled; update it with your package manager.".into());
+    }
+    let mut cmd = Command::new(&exe);
+    cmd.args(["-U", "--no-config"]);
+    hidden(&mut cmd);
+    let out = tokio::time::timeout(std::time::Duration::from_secs(180), cmd.output())
+        .await
+        .map_err(|_| "The video tools update timed out.".to_string())?
+        .map_err(|e| format!("Could not run yt-dlp: {e}"))?;
+    let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+    if out.status.success() {
+        Ok(text.trim().to_string())
+    } else {
+        Err(text.trim().to_string())
+    }
+}
+
 fn hidden(command: &mut Command) {
     #[cfg(windows)]
     command.creation_flags(0x0800_0000);

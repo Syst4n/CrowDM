@@ -160,6 +160,7 @@ fn on_message(state: &AppState, conn: u64, msg: FromBrowser) {
                 }
             });
         }
+        FromBrowser::Agent { id, request } => crate::agent::on_request(state, conn, id, request),
         FromBrowser::Ping { id } => state.send(conn, &ToBrowser::Pong { reply_to: id }),
         FromBrowser::Activate { args } => crate::handle_args(state, &args, true),
     }

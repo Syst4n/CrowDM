@@ -1110,3 +1110,8 @@ code {
 .counts-table { width: 100%; max-width: 420px; border-collapse: collapse; }
 .counts-table th, .counts-table td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
 @media (max-width: 1100px) { .grabber-inputs { grid-template-columns: 1fr; } .settings-nav { min-width: 172px; } }
+
+/* App updates has its own page beside Settings. */
+.updates-page { flex: 1; min-height: 0; }
+.nav-item .count.update-dot { padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.input.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }

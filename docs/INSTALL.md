@@ -79,11 +79,13 @@ Firefox store release is planned.
 
 ## Update an existing installation
 
-In **Settings → Updates and downloads**, check for announced updates and read
-their version and “What's New.” Download verified installer saves a normal
-checksum-checked job; you choose when to pause transfers and open the installer.
+Open **App updates** at the bottom of the sidebar (beside Settings). It checks
+for an announced update when opened and shows its version and “What's New.”
+The button shows **New** when an update is waiting. Download verified installer
+saves a normal checksum-checked job; its progress stays visible if you leave
+the page. You choose when to pause transfers and open the installer.
 Development commits and unannounced previews do not generate update notices.
-The same screen explains extension updates and compares connected versions.
+The same page explains extension updates and compares connected versions.
 
 Pause active downloads, close CrowDM, and run the newer installer. Download
 history, settings and partial files are retained. Then open the browser's
@@ -134,6 +136,17 @@ not included in this preview.
    concurrency, retries, limits and schedule. If the queue is held, they wait.
 6. Open **Packages** for aggregate progress and package pause/resume/folder
    controls. Each part is still visible in All downloads.
+7. To stop a batch, use **Cancel package** (finished files stay on disk) or
+   **Cancel and delete files** (click twice to confirm; partial files are
+   deleted, finished files go to the Recycle Bin and the emptied package folder
+   is removed). **Cancel all packages** and **Clear finished packages** act on
+   every package at once.
+
+In the collected-links list, **Clear all** (click twice to confirm) empties the
+inbox and stops checking, **Clear unavailable** removes links that failed or
+were not checked, and **Check again** re-checks them. Some file hosts block
+automated checks (HTTP 403) or need a browser verification step; open those
+links in your browser instead.
 
 The inbox is saved locally between runs. **Settings → Batch downloads** offers
 optional clipboard collection, duplicate skipping, package notification
@@ -150,6 +163,26 @@ No usage-reporting service is enabled.
 Windows notifications use CrowDM's name and Nightwing icon for installed,
 portable and local builds. Use **Settings → General → Test CrowDM notification**
 to check them. Windows notification permissions and Do Not Disturb still apply.
+
+## AI agents (MCP)
+
+CrowDM includes a Model Context Protocol server so local AI agents can queue
+file and video downloads, follow their progress and get the finished file
+path. It is `crowdm-host.exe --mcp` in the installation folder. **Settings →
+Agents (MCP)** shows the exact configuration to copy and can turn agent access
+off. For Claude Code:
+
+```powershell
+claude mcp add crowdm --scope user -- "$env:LOCALAPPDATA\CrowDM\crowdm-host.exe" --mcp
+```
+
+Other MCP clients use `{"command": "<install folder>\crowdm-host.exe", "args": ["--mcp"]}`.
+Tools: `download_file`, `download_video` (quality `best`, `1080p`, `720p`,
+`mp4`, `audio`…), `list_video_formats`, `get_download`, `wait_for_download`,
+`list_downloads`, `pause_download`, `resume_download`, `cancel_download` and
+`crowdm_status`. The server starts CrowDM in the background if needed. Only
+programs running under your Windows account can connect. Agent downloads are
+labelled “Added by an AI agent”.
 
 ## Portable version
 

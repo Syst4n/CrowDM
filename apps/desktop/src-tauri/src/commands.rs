@@ -26,6 +26,8 @@ pub struct AppInfo {
     pub data_dir: String,
     pub portable: bool,
     pub queue_running: bool,
+    /// crowdm-host.exe, which also runs the MCP server for agents.
+    pub host_path: String,
 }
 
 #[tauri::command]
@@ -35,6 +37,7 @@ pub fn app_info(state: State<AppState>) -> AppInfo {
         data_dir: state.data_dir.to_string_lossy().into_owned(),
         portable: state.data_dir.starts_with(platform::exe_dir()),
         queue_running: state.engine.queue_running(),
+        host_path: platform::host_path().to_string_lossy().into_owned(),
     }
 }
 
@@ -171,14 +174,31 @@ pub fn resume_jobs(state: State<AppState>, ids: Vec<JobId>) {
 
 #[tauri::command]
 pub async fn remove_jobs(state: State<'_, AppState>, ids: Vec<JobId>, delete_files: bool) -> R<()> {
+    remove_many(state.inner(), ids, delete_files).await
+}
+
+/// Removes jobs. With `delete_files`, completed files go to the Recycle Bin
+/// (partial files are always deleted) and emptied package folders are removed.
+pub async fn remove_many(state: &AppState, ids: Vec<JobId>, delete_files: bool) -> R<()> {
+    let mut folders = std::collections::BTreeSet::new();
     for id in ids {
-        let snap = state.engine.job(id);
+        let Some(snap) = state.engine.job(id) else { continue };
         state.engine.remove(id).await.map_err(err)?;
         if delete_files {
-            if let Some(s) = snap.filter(|s| s.job.state == JobState::Completed) {
+            if snap.job.state == JobState::Completed {
                 #[cfg(windows)]
-                platform::trash(&s.job.target_path())?;
+                platform::trash(&snap.job.target_path())?;
             }
+            if snap.job.package.is_some() {
+                folders.insert(snap.job.dir.clone());
+            }
+        }
+    }
+    let root = state.engine.settings().download_root;
+    for dir in folders {
+        // remove_dir only succeeds on an empty folder; never touch the root.
+        if dir != root && dir.parent().is_some() {
+            let _ = std::fs::remove_dir(&dir);
         }
     }
     Ok(())
