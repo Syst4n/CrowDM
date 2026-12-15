@@ -454,7 +454,7 @@ textarea:focus-visible {
 .list-head,
 .row {
   display: grid;
-  grid-template-columns: 32px minmax(160px, 1fr) 82px 120px 80px 70px 166px 30px;
+  grid-template-columns: 32px minmax(160px, 1fr) 82px 172px 80px 70px 166px 30px;
   align-items: center;
   column-gap: 10px;
   padding: 0 12px;
@@ -575,10 +575,14 @@ textarea:focus-visible {
 .progress .meta {
   display: flex;
   justify-content: space-between;
+  gap: 6px;
   font-size: 11.5px;
   color: var(--text-3);
   font-variant-numeric: tabular-nums;
 }
+
+.progress .meta > span { white-space: nowrap; }
+.progress .meta .progress-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .status {
   display: inline-flex;
@@ -681,7 +685,7 @@ textarea:focus-visible {
 .sort-select { max-width: 190px; }
 @media (max-width: 1160px) {
   .app { grid-template-columns: 180px 1fr; }
-  .list-head, .row { grid-template-columns: 28px minmax(100px, 1fr) 70px 90px 145px 28px; gap: 8px; }
+  .list-head, .row { grid-template-columns: 28px minmax(100px, 1fr) 70px 160px 145px 28px; gap: 8px; }
   .list-head > :nth-child(5), .list-head > :nth-child(6), .row > :nth-child(5), .row > :nth-child(6) { display: none; }
   .details { grid-template-columns: minmax(0, 1fr) 190px; }
 }

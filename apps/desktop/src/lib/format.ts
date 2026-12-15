@@ -12,6 +12,28 @@ export function bytes(n: number | null | undefined): string {
   return `${v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)} ${UNITS[u]}`;
 }
 
+/** Formats `done` and `size` in the unit that suits the total, e.g. "3.1 GB / 7.4 GB". */
+export function pair(done: number, size: number): string {
+  let u = 0;
+  let div = 1;
+  while (size / div >= 1024 && u < UNITS.length - 1) {
+    div *= 1024;
+    u++;
+  }
+  const one = (n: number) => {
+    const v = n / div;
+    return u === 0 ? `${Math.round(v)}` : size / div >= 100 ? v.toFixed(0) : v.toFixed(1);
+  };
+  return `${one(Math.min(done, size))} ${UNITS[u]} / ${one(size)} ${UNITS[u]}`;
+}
+
+/** "42% · 3.1 GB / 7.4 GB"; just the amount downloaded when the total is unknown. */
+export function progressText(done: number, size: number | null | undefined, pct?: number | null): string {
+  if (!size) return bytes(done);
+  const p = pct ?? percent(done, size) ?? 0;
+  return `${p.toFixed(p < 10 ? 1 : 0)}% · ${pair(done, size)}`;
+}
+
 export function speed(bps: number): string {
   if (!bps) return "";
   return `${bytes(bps)}/s`;

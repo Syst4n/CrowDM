@@ -205,7 +205,7 @@ function ProgressCell({ j, pct }: { j: JobSnapshot; pct: number | null }) {
         <span style={{ width: `${j.state === "completed" ? 100 : pct ?? 0}%` }} />
       </div>
       <div className="meta">
-        <span>{j.state === "completed" ? "Done" : pct != null ? `${pct.toFixed(pct < 10 ? 1 : 0)}%` : fmt.bytes(j.downloaded)}</span>
+        <span className="progress-text" title={j.state === "completed" ? undefined : fmt.progressText(j.downloaded, j.size, pct)}>{j.state === "completed" ? "Done" : fmt.progressText(j.downloaded, j.size, pct)}</span>
           {j.state === "downloading" && j.connections > 0 && <span>{j.connections} {j.torrent ? "peers" : "conn"}</span>}
       </div>
     </div>

@@ -71,7 +71,7 @@ export function Details({ job: j, onRemove }: { job: JobSnapshot; onRemove: (ids
           </dd>
           <dt>Size</dt>
           <dd className="num">
-            {fmt.bytes(j.downloaded)} of {j.size != null ? fmt.bytes(j.size) : "unknown size"}
+            {j.size != null ? `${fmt.progressText(j.downloaded, j.size)}` : `${fmt.bytes(j.downloaded)} of unknown size`}
           </dd>
           <dt>Saved to</dt>
           <dd className="selectable">{j.dir}</dd>

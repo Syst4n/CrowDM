@@ -1,9 +1,10 @@
 # Status and roadmap
 
-Last updated: 2026-12-16 — 0.4.0 agents (MCP), App updates page, Link Grabber cancel/clear and video tool updates.
+Last updated: 2026-12-16 — 0.4.1 download progress shows percentage and downloaded size of the total.
 
 ## Working and tested
 
+- Download rows, the details panel, Link Grabber packages and the installer download show progress as a percentage plus the downloaded size of the total, for example 42% · 3.1 GB / 7.4 GB.
 - MCP server for local AI agents (`crowdm-host --mcp`): queue files and videos, status, wait for completion, finished path, pause/resume/cancel. Agent access can be turned off in Settings → Agents (MCP).
 - App updates is its own sidebar page; Link Grabber can clear the inbox and cancel packages with or without deleting files; yt-dlp updates itself every two days.
 

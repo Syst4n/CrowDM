@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, errorText, type AnnouncedUpdate, type DownloadCounts, type BrowserStatus } from "../lib/api";
 import { useStore } from "../lib/store";
+import * as fmt from "../lib/format";
 
 let checkedThisSession = false;
 const remember = (r: AnnouncedUpdate | null) => { checkedThisSession = true; useStore.getState().setAvailableUpdate(r); };
@@ -28,7 +29,7 @@ function ReleaseDetails({release}:{release:AnnouncedUpdate}){
   const job=useStore(s=>Object.values(s.jobs).filter(j=>j.url===release.installerUrl).sort((a,b)=>b.createdAt-a.createdAt)[0]);
   const action=async()=>{setBusy(true);setError("");try{if(job?.state==="completed"){await api.installUpdate(job.id);}else{await api.downloadUpdate();}}catch(e){setError(errorText(e));}finally{setBusy(false);}};
   const percent=job?.size?Math.floor(job.downloaded/job.size*100):null;
-  const label=busy?"Working…":job?.state==="completed"?"Pause downloads and open installer":job?.state==="downloading"?`Downloading and verifying…${percent!=null?` ${percent}%`:""}`:job?.state==="queued"?"Waiting in the queue…":job?.state==="failed"||job?.state==="paused"?"Resume installer download":"Download verified installer";
+  const label=busy?"Working…":job?.state==="completed"?"Pause downloads and open installer":job?.state==="downloading"?`Downloading and verifying…${percent!=null&&job?.size?` ${fmt.progressText(job.downloaded,job.size)}`:""}`:job?.state==="queued"?"Waiting in the queue…":job?.state==="failed"||job?.state==="paused"?"Resume installer download":"Download verified installer";
   return <div className="release-details"><h3>What’s New in {release.version}</h3><ul>{release.whatsNew.map((s,i)=><li key={i}>{s}</li>)}</ul><button className="btn primary" disabled={busy||job?.state==="downloading"||job?.state==="queued"} onClick={()=>void action()}>{label}</button>{job?.state==="failed"&&job.error&&<p role="alert">{job.error.message}</p>}<p className="hint">You choose when to install. The installer preserves your history and settings. Extension version for this update: {release.extensionVersion}.</p>{error&&<p role="alert">{error}</p>}</div>;
 }
 export function UpdatesView(){
