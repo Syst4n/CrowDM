@@ -1,14 +1,16 @@
 {
   "schema": 1,
   "release": {
-    "version": "0.3.2",
+    "version": "0.4.0",
     "whatsNew": [
-      "Click a completed-download notification to open its file location. Package notifications open the package folder.",
-      "Choose OLED Black in Settings → Appearance for pure black backgrounds and neutral charcoal controls.",
-      "Matching browser extensions include the OLED palette. Reload unpacked extensions after updating."
+      "AI agents can now control CrowDM through its built-in MCP server: queue file and video downloads, check progress and get the finished file path. See Settings → Agents (MCP).",
+      "App updates has its own page beside Settings, with a New badge when an update is waiting. Installer progress stays visible when you leave the page.",
+      "Link Grabber: Clear all empties the collected links, and packages can be cancelled with or without deleting their files.",
+      "Video downloads stay working as sites change: CrowDM now keeps its video extractor up to date automatically.",
+      "Reload the browser extension after updating; the matching extension version is 0.4.0."
     ],
-    "installerUrl": "https://github.com/Syst4n/CrowDM/releases/download/v0.3.2/CrowDM_0.3.2_x64-setup.exe",
-    "sha256": "6f36060a536807bdb2e4bacc43c2829159582654252484a73ed1cb34f6caaf6d",
-    "extensionVersion": "0.3.2"
+    "installerUrl": "https://github.com/Syst4n/CrowDM/releases/download/v0.4.0/CrowDM_0.4.0_x64-setup.exe",
+    "sha256": "221bf9da6fb77b177da87356ccdbda01efc6af0dbfe7f808e8ba6bd86961df1f",
+    "extensionVersion": "0.4.0"
   }
 }
